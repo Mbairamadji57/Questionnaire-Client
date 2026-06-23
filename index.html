@@ -3,766 +3,474 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Questionnaire Client Pro | Agence Web</title>
-  
-  <!-- Font Awesome pour icônes -->
+  <title>🎯 Besoin d'un site ? On construit ensemble !</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  
   <style>
-    /* ---- Reset & Base ---- */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    /* ===== STYLES MODERNES ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #f0f4f8;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 20px;
+      padding: 30px 15px;
     }
 
     .container {
-      background: white;
-      border-radius: 20px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-      max-width: 850px;
+      max-width: 820px;
       width: 100%;
-      padding: 40px 50px;
-      transition: all 0.3s ease;
+      background: #fff;
+      border-radius: 28px;
+      padding: 40px 45px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
     }
 
     h1 {
-      font-size: 2.2rem;
+      font-size: 2rem;
       color: #1a202c;
-      margin-bottom: 5px;
       display: flex;
       align-items: center;
       gap: 12px;
     }
+    h1 i { color: #3b82f6; }
 
-    h1 i {
-      color: #4A90D9;
-      font-size: 2rem;
-    }
-
-    .subtitle {
-      color: #718096;
-      margin-bottom: 30px;
-      font-size: 1rem;
-      border-left: 4px solid #4A90D9;
-      padding-left: 15px;
-    }
-
-    /* ---- Barre de progression ---- */
-    .progress-wrapper {
-      margin-bottom: 30px;
-    }
-
-    .progress-steps {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 0.85rem;
+    .sous-titre {
       color: #4a5568;
-      font-weight: 600;
+      margin: 6px 0 30px 0;
+      padding-left: 18px;
+      border-left: 4px solid #3b82f6;
+      font-size: 1.05rem;
     }
 
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 10px;
-      overflow: hidden;
+    .bloc {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      border: 1px solid #e9edf2;
+      transition: border 0.2s;
     }
+    .bloc:hover { border-color: #bdd3eb; }
 
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #4A90D9, #63b3ed);
-      transition: width 0.4s ease;
-      border-radius: 10px;
-    }
-
-    /* ---- Étapes ---- */
-    .step {
-      display: none;
-      animation: fadeIn 0.4s ease;
-    }
-
-    .step.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .step-title {
-      font-size: 1.5rem;
+    .bloc-titre {
       font-weight: 700;
-      color: #2d3748;
-      margin-bottom: 20px;
+      font-size: 1.1rem;
+      color: #1e293b;
+      margin-bottom: 6px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
+    .bloc-titre i { color: #3b82f6; width: 20px; }
 
-    .step-title i {
-      color: #4A90D9;
-    }
-
-    /* ---- Champs ---- */
-    .form-group {
-      margin-bottom: 20px;
+    .bloc-sous-titre {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-bottom: 14px;
     }
 
     label {
       display: block;
       font-weight: 600;
-      color: #2d3748;
-      margin-bottom: 6px;
+      color: #1e293b;
+      margin: 14px 0 4px 0;
       font-size: 0.95rem;
     }
 
-    label .required {
-      color: #e53e3e;
-      margin-left: 4px;
-    }
-
-    label .helper {
+    label .obligatoire { color: #ef4444; margin-left: 3px; }
+    label .aide {
       font-weight: 400;
-      color: #718096;
-      font-size: 0.85rem;
+      color: #94a3b8;
+      font-size: 0.8rem;
       margin-left: 6px;
     }
 
-    input, textarea, select {
+    input, select, textarea {
       width: 100%;
       padding: 12px 14px;
       border: 2px solid #e2e8f0;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 1rem;
-      transition: border 0.3s ease, box-shadow 0.3s ease;
-      background: #f7fafc;
+      background: #fff;
+      transition: 0.25s;
     }
-
-    input:focus, textarea:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
+      border-color: #3b82f6;
       outline: none;
-      border-color: #4A90D9;
-      box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.2);
-      background: white;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
     }
 
     textarea {
-      min-height: 90px;
+      min-height: 70px;
       resize: vertical;
     }
 
-    select {
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5568' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      cursor: pointer;
-    }
-
-    .file-upload-wrapper {
-      position: relative;
-    }
-
-    .file-upload-wrapper input[type="file"] {
-      padding: 10px;
-      background: white;
-      border: 2px dashed #cbd5e0;
-      cursor: pointer;
-    }
-
-    .file-upload-wrapper input[type="file"]::file-selector-button {
-      background: #4A90D9;
-      color: white;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      margin-right: 15px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.3s;
-    }
-
-    .file-upload-wrapper input[type="file"]::file-selector-button:hover {
-      background: #2b6cb0;
-    }
-
-    /* ---- Checkbox / Radio en ligne ---- */
-    .inline-group {
+    .choix-grille {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-top: 6px;
     }
-
-    .inline-group label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .choix-grille label {
       font-weight: 400;
-      font-size: 0.95rem;
-      background: #f7fafc;
+      background: #f1f5f9;
       padding: 8px 16px;
-      border-radius: 30px;
-      border: 2px solid #e2e8f0;
+      border-radius: 40px;
+      border: 2px solid transparent;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: 0.2s;
+      margin: 0;
+      font-size: 0.9rem;
     }
-
-    .inline-group label:hover {
-      border-color: #4A90D9;
-      background: #edf2f7;
+    .choix-grille label:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
     }
-
-    .inline-group input[type="checkbox"],
-    .inline-group input[type="radio"] {
+    .choix-grille input[type="radio"],
+    .choix-grille input[type="checkbox"] {
       width: auto;
-      margin-right: 4px;
-      accent-color: #4A90D9;
+      margin-right: 6px;
+      accent-color: #3b82f6;
     }
 
-    /* ---- Boutons ---- */
-    .btn-group {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      margin-top: 30px;
-      flex-wrap: wrap;
+    .exemple {
+      background: #f1f5f9;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: #475569;
+      margin: 8px 0 4px 0;
+      border-left: 4px solid #94a3b8;
     }
+    .exemple i { color: #3b82f6; margin-right: 6px; }
 
     .btn {
-      padding: 12px 30px;
+      padding: 12px 28px;
       border: none;
-      border-radius: 30px;
+      border-radius: 40px;
       font-weight: 700;
       font-size: 1rem;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: 0.25s;
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
-
-    .btn-primary {
-      background: #4A90D9;
-      color: white;
+    .btn-principal {
+      background: #3b82f6;
+      color: #fff;
+      width: 100%;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .btn-principal:hover {
+      background: #2563eb;
+      transform: scale(1.01);
+      box-shadow: 0 8px 25px rgba(59,130,246,0.3);
     }
 
-    .btn-primary:hover {
-      background: #2b6cb0;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(74, 144, 217, 0.35);
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #2d3748;
-    }
-
-    .btn-secondary:hover {
-      background: #cbd5e0;
-    }
-
-    .btn-success {
-      background: #38a169;
-      color: white;
-    }
-
-    .btn-success:hover {
-      background: #276749;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(56, 161, 105, 0.35);
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none !important;
-    }
-
-    /* ---- Message de confirmation ---- */
     .confirmation {
       display: none;
       text-align: center;
       padding: 30px 0;
     }
-
-    .confirmation.show {
+    .confirmation.montrer {
       display: block;
-      animation: fadeIn 0.6s ease;
+      animation: fondu 0.5s;
+    }
+    .confirmation i { font-size: 4rem; color: #22c55e; }
+    .confirmation h2 { margin: 12px 0 6px 0; color: #1e293b; }
+
+    @keyframes fondu {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .confirmation i {
-      font-size: 4rem;
-      color: #38a169;
-      margin-bottom: 20px;
-    }
-
-    .confirmation h2 {
-      color: #2d3748;
-      margin-bottom: 10px;
-    }
-
-    .confirmation p {
-      color: #718096;
-    }
-
-    /* ---- Responsive ---- */
     @media (max-width: 600px) {
-      .container {
-        padding: 25px 20px;
-      }
-
-      h1 {
-        font-size: 1.6rem;
-      }
-
-      .step-title {
-        font-size: 1.2rem;
-      }
-
-      .inline-group label {
-        padding: 6px 12px;
-        font-size: 0.85rem;
-      }
-
-      .btn-group {
-        flex-direction: column;
-      }
-
-      .btn {
-        justify-content: center;
-        width: 100%;
-      }
+      .container { padding: 25px 18px; }
+      h1 { font-size: 1.5rem; }
+      .choix-grille label { padding: 6px 12px; font-size: 0.8rem; }
     }
 
-    /* ---- Validation visuelle ---- */
-    .input-error {
-      border-color: #e53e3e !important;
-      background: #fff5f5 !important;
-    }
-
-    .error-message {
-      color: #e53e3e;
-      font-size: 0.85rem;
-      margin-top: 4px;
-      display: none;
-    }
-
-    .error-message.show {
-      display: block;
-    }
-
-    .step-indicator {
+    .etoile-rapide {
       display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 25px;
+      gap: 6px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #d1d5db;
+      transition: 0.2s;
     }
-
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #e2e8f0;
-      transition: background 0.3s;
-    }
-
-    .dot.active {
-      background: #4A90D9;
-      transform: scale(1.2);
-    }
-
-    .dot.done {
-      background: #38a169;
-    }
+    .etoile-rapide span:hover,
+    .etoile-rapide span.actif { color: #f59e0b; }
   </style>
 </head>
 <body>
 
 <div class="container" id="app">
-  <!-- En-tête -->
-  <h1>
-    <i class="fas fa-clipboard-list"></i>
-    Questionnaire Client
-  </h1>
-  <div class="subtitle">
-    <i class="fas fa-pencil-alt" style="color:#4A90D9; margin-right:8px;"></i>
-    Remplissez ce formulaire pour que nous comprenions parfaitement vos besoins.
+  <h1><i class="fas fa-compass"></i> On construit votre site ensemble</h1>
+  <div class="sous-titre">
+    <i class="fas fa-lightbulb" style="color:#3b82f6; margin-right:8px;"></i>
+    Répondez sans pression, même si vous n'avez pas toutes les idées claires.
+    <br><span style="font-size:0.9rem; color:#94a3b8;">On va clarifier ça pas à pas.</span>
   </div>
 
-  <!-- Indicateur de progression -->
-  <div class="progress-wrapper">
-    <div class="progress-steps">
-      <span id="stepLabel">Étape 1 / 4</span>
-      <span id="percentLabel">0%</span>
-    </div>
-    <div class="progress-bar">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-    <div class="step-indicator" id="stepDots">
-      <span class="dot active"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-    </div>
-  </div>
+  <form id="formulaire" action="https://formspree.io/f/TON_ID_UNIQUE" method="POST" enctype="multipart/form-data">
 
-  <!-- FORMULAIRE -->
-  <form id="questionnaireForm" action="https://formspree.io/f/TON_ID_UNIQUE" method="POST" enctype="multipart/form-data">
+    <!-- ============================================================ -->
+    <!-- BLOC 1 : QUI ÊTES-VOUS ? -->
+    <!-- ============================================================ -->
+    <div class="bloc">
+      <div class="bloc-titre"><i class="fas fa-user"></i> 1. Vous, en quelques mots</div>
+      <div class="bloc-sous-titre">Pour qu'on sache à qui on parle.</div>
 
-    <!-- ÉTAPE 1 : Identité -->
-    <div class="step active" data-step="1">
-      <div class="step-title"><i class="fas fa-user-circle"></i> 1. Vous et votre projet</div>
+      <label>Votre nom <span class="obligatoire">*</span></label>
+      <input type="text" name="nom" placeholder="Ex : Marie Martin" required>
 
-      <div class="form-group">
-        <label>Nom complet <span class="required">*</span></label>
-        <input type="text" name="nom" placeholder="Jean Dupont" required>
-      </div>
+      <label>Votre email <span class="obligatoire">*</span></label>
+      <input type="email" name="email" placeholder="marie@exemple.fr" required>
 
-      <div class="form-group">
-        <label>Email <span class="required">*</span></label>
-        <input type="email" name="email" placeholder="jean@exemple.com" required>
-      </div>
+      <label>Téléphone (pour qu'on vous rappelle)</label>
+      <input type="tel" name="telephone" placeholder="06 12 34 56 78">
 
-      <div class="form-group">
-        <label>Téléphone <span class="helper">(optionnel)</span></label>
-        <input type="tel" name="telephone" placeholder="+33 6 12 34 56 78">
-      </div>
-
-      <div class="form-group">
-        <label>Type de structure</label>
-        <select name="structure">
-          <option value="">Sélectionnez...</option>
-          <option>Auto-entrepreneur / Freelance</option>
-          <option>PME / Startup</option>
-          <option>Grande entreprise</option>
-          <option>Association / ONG</option>
-          <option>Collectivité / Institution</option>
-          <option>Particulier</option>
-        </select>
-      </div>
+      <label>Vous êtes :</label>
+      <select name="statut">
+        <option value="">Je ne sais pas encore / Autre</option>
+        <option>Particulier</option>
+        <option>Freelance / Indépendant</option>
+        <option>Startup / Jeune entreprise</option>
+        <option>PME (moins de 50 salariés)</option>
+        <option>Grande entreprise</option>
+        <option>Association / ONG</option>
+        <option>Collectivité / Établissement public</option>
+      </select>
     </div>
 
-    <!-- ÉTAPE 2 : Objectifs -->
-    <div class="step" data-step="2">
-      <div class="step-title"><i class="fas fa-bullseye"></i> 2. Objectifs et cibles</div>
+    <!-- ============================================================ -->
+    <!-- BLOC 2 : VOTRE PROJET EN 3 CLICS -->
+    <!-- ============================================================ -->
+    <div class="bloc">
+      <div class="bloc-titre"><i class="fas fa-rocket"></i> 2. Votre projet, simplement</div>
+      <div class="bloc-sous-titre">On va trouver ensemble ce qui vous correspond.</div>
 
-      <div class="form-group">
-        <label>Quel est l'objectif principal de votre site ? <span class="required">*</span></label>
-        <select name="objectif_principal" required>
-          <option value="">Choisissez...</option>
-          <option>Vitrine / Présentation</option>
-          <option>E-commerce (vente en ligne)</option>
-          <option>Blog / Média</option>
-          <option>Application SaaS / Plateforme</option>
-          <option>Portfolio / Showcase</option>
-          <option>Site institutionnel</option>
-          <option>Autre</option>
-        </select>
+      <label>Pourquoi voulez-vous un site ? <span class="obligatoire">*</span></label>
+      <div class="choix-grille">
+        <label><input type="radio" name="objectif_categorie" value="vitrine" required> 🏢 Vitrine / Présentation</label>
+        <label><input type="radio" name="objectif_categorie" value="vente"> 🛒 Vendre en ligne</label>
+        <label><input type="radio" name="objectif_categorie" value="blog"> ✍️ Blog / Partager du contenu</label>
+        <label><input type="radio" name="objectif_categorie" value="portfolio"> 🎨 Portfolio / Showcase</label>
+        <label><input type="radio" name="objectif_categorie" value="application"> 📱 Application / Service en ligne</label>
+        <label><input type="radio" name="objectif_categorie" value="autre"> 🤔 Je ne sais pas encore</label>
       </div>
 
-      <div class="form-group">
-        <label>Décrivez vos objectifs détaillés :</label>
-        <textarea name="objectifs" placeholder="Ex: Générer 50 leads par mois, vendre des formations en ligne, etc."></textarea>
+      <label>En 2-3 phrases, décrivez ce que vous imaginez <span class="aide">(même flou)</span></label>
+      <textarea name="description_projet" placeholder="Ex : Je voudrais un site pour montrer mes photos et vendre des tirages. J'aimerais aussi un blog pour raconter mes voyages."></textarea>
+
+      <div class="exemple">
+        <i class="fas fa-quote-left"></i> 
+        <strong>Des idées ?</strong> 
+        <span id="exempleAleatoire">Cliquez sur le bouton ci-dessous pour vous inspirer.</span>
       </div>
-
-      <div class="form-group">
-        <label>Qui sont vos utilisateurs cibles ? <span class="required">*</span></label>
-        <textarea name="utilisateurs" placeholder="Âge, profession, centres d'intérêt, etc." required></textarea>
-      </div>
-
-      <div class="form-group">
-        <label>Secteur d'activité</label>
-        <select name="secteur">
-          <option value="">Sélectionnez...</option>
-          <option>Santé / Bien-être</option>
-          <option>Éducation / Formation</option>
-          <option>Finance / Assurance</option>
-          <option>Tech / Logiciels</option>
-          <option>E-commerce / Retail</option>
-          <option>Art / Culture</option>
-          <option>Sport / Loisirs</option>
-          <option>Immobilier</option>
-          <option>Autre</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- ÉTAPE 3 : Fonctionnalités & tech -->
-    <div class="step" data-step="3">
-      <div class="step-title"><i class="fas fa-cogs"></i> 3. Fonctionnalités & technologies</div>
-
-      <div class="form-group">
-        <label>Fonctionnalités essentielles <span class="required">*</span></label>
-        <textarea name="fonctionnalites" placeholder="Ex: Espace membre, paiement en ligne, chat, API, etc." required></textarea>
-      </div>
-
-      <div class="form-group">
-        <label>Technologies préférées <span class="helper">(si vous avez une préférence)</span></label>
-        <div class="inline-group">
-          <label><input type="checkbox" name="tech[]" value="wordpress"> WordPress</label>
-          <label><input type="checkbox" name="tech[]" value="react"> React / Vue</label>
-          <label><input type="checkbox" name="tech[]" value="laravel"> Laravel</label>
-          <label><input type="checkbox" name="tech[]" value="python"> Python / Django</label>
-          <label><input type="checkbox" name="tech[]" value="shopify"> Shopify</label>
-          <label><input type="checkbox" name="tech[]" value="autre"> Autre</label>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Intégrations nécessaires</label>
-        <div class="inline-group">
-          <label><input type="checkbox" name="integrations[]" value="paypal"> PayPal / Stripe</label>
-          <label><input type="checkbox" name="integrations[]" value="mailchimp"> Mailchimp / Newsletter</label>
-          <label><input type="checkbox" name="integrations[]" value="google_analytics"> Google Analytics</label>
-          <label><input type="checkbox" name="integrations[]" value="api"> API tierce</label>
-          <label><input type="checkbox" name="integrations[]" value="crm"> CRM</label>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Budget estimé <span class="required">*</span></label>
-        <select name="budget" required>
-          <option value="">Choisissez une tranche...</option>
-          <option>Moins de 1 000 €</option>
-          <option>1 000 € – 3 000 €</option>
-          <option>3 000 € – 6 000 €</option>
-          <option>6 000 € – 10 000 €</option>
-          <option>10 000 € – 20 000 €</option>
-          <option>20 000 € +</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- ÉTAPE 4 : Délais & maintenance -->
-    <div class="step" data-step="4">
-      <div class="step-title"><i class="fas fa-calendar-check"></i> 4. Délais, maintenance & fichiers</div>
-
-      <div class="form-group">
-        <label>Date de lancement souhaitée</label>
-        <input type="date" name="date_lancement">
-      </div>
-
-      <div class="form-group">
-        <label>Délais souhaités <span class="helper">(en semaines)</span></label>
-        <input type="number" name="delais" placeholder="Ex: 8" min="1" max="52">
-      </div>
-
-      <div class="form-group">
-        <label>Besoin de maintenance / support après le lancement ?</label>
-        <textarea name="maintenance" placeholder="Mises à jour, hébergement, sécurité, etc."></textarea>
-      </div>
-
-      <div class="form-group">
-        <label>Documents ou visuels à fournir <span class="helper">(logo, maquettes, brief, etc.)</span></label>
-        <div class="file-upload-wrapper">
-          <input type="file" name="fichiers" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip">
-        </div>
-        <small style="color:#718096;">Formats acceptés : PDF, Word, PNG, JPG, ZIP (max 20Mo)</small>
-      </div>
-
-      <div class="form-group">
-        <label>Comment avez-vous entendu parler de nous ?</label>
-        <select name="source">
-          <option value="">Sélectionnez...</option>
-          <option>Recherche Google</option>
-          <option>Réseaux sociaux</option>
-          <option>Recommandation</option>
-          <option>Article / Blog</option>
-          <option>Salon / Événement</option>
-          <option>Autre</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Boutons de navigation -->
-    <div class="btn-group">
-      <button type="button" class="btn btn-secondary" id="prevBtn" style="display:none;">
-        <i class="fas fa-arrow-left"></i> Précédent
-      </button>
-      <button type="button" class="btn btn-primary" id="nextBtn">
-        Suivant <i class="fas fa-arrow-right"></i>
-      </button>
-      <button type="submit" class="btn btn-success" id="submitBtn" style="display:none;">
-        <i class="fas fa-paper-plane"></i> Envoyer
+      <button type="button" class="btn" style="background:#e2e8f0; color:#1e293b; padding:8px 18px; font-size:0.9rem; margin-top:6px;" onclick="changerExemple()">
+        <i class="fas fa-dice"></i> Une autre idée ?
       </button>
     </div>
+
+    <!-- ============================================================ -->
+    <!-- BLOC 3 : CE QUE VOUS AIMEZ / N'AIMEZ PAS -->
+    <!-- ============================================================ -->
+    <div class="bloc">
+      <div class="bloc-titre"><i class="fas fa-heart"></i> 3. Vos goûts (même vagues)</div>
+      <div class="bloc-sous-titre">On va cerner votre style.</div>
+
+      <label>Quel site ou design vous plaît ? <span class="aide">(mettez une URL ou décrivez)</span></label>
+      <input type="text" name="inspiration" placeholder="Ex : https://exemple.com ou 'un site épuré avec des couleurs douces'">
+
+      <label>Ce que vous aimez <span class="aide">(cochez ce qui vous parle)</span></label>
+      <div class="choix-grille">
+        <label><input type="checkbox" name="aime[]" value="minimaliste"> 🍃 Minimaliste / Aéré</label>
+        <label><input type="checkbox" name="aime[]" value="moderne"> ✨ Moderne / Dynamique</label>
+        <label><input type="checkbox" name="aime[]" value="photos"> 📸 Beaucoup de photos</label>
+        <label><input type="checkbox" name="aime[]" value="typographie"> 🔤 Typographie soignée</label>
+        <label><input type="checkbox" name="aime[]" value="couleur"> 🎨 Couleurs vives</label>
+        <label><input type="checkbox" name="aime[]" value="simple"> 🧘 Simple et fonctionnel</label>
+      </div>
+
+      <label>Ce que vous <span style="color:#ef4444;">n'aimez pas</span> <span class="aide">(pour éviter les erreurs)</span></label>
+      <div class="choix-grille">
+        <label><input type="checkbox" name="naime[]" value="charge"> 🐌 Sites trop lourds</label>
+        <label><input type="checkbox" name="naime[]" value="confus"> 😵 Mise en page confuse</label>
+        <label><input type="checkbox" name="naime[]" value="popup"> 🚫 Trop de pop-ups</label>
+        <label><input type="checkbox" name="naime[]" value="couleur_moche"> 🎨 Couleurs qui agressent</label>
+        <label><input type="checkbox" name="naime[]" value="mobile"> 📱 Pas adapté au mobile</label>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BLOC 4 : LE BUDGET, SANS TABOU -->
+    <!-- ============================================================ -->
+    <div class="bloc">
+      <div class="bloc-titre"><i class="fas fa-coins"></i> 4. Budget (même approximatif)</div>
+      <div class="bloc-sous-titre">C'est important pour qu'on vous propose des choses réalistes.</div>
+
+      <label>Quel budget envisagez-vous ? <span class="obligatoire">*</span></label>
+      <select name="budget" required>
+        <option value="">Je ne sais pas encore / Je veux un devis</option>
+        <option>Moins de 1 000 €</option>
+        <option>1 000 € – 3 000 €</option>
+        <option>3 000 € – 6 000 €</option>
+        <option>6 000 € – 10 000 €</option>
+        <option>10 000 € – 20 000 €</option>
+        <option>20 000 € – 50 000 €</option>
+        <option>Plus de 50 000 €</option>
+      </select>
+
+      <label>À quel rythme souhaitez-vous avancer ?</label>
+      <div class="choix-grille">
+        <label><input type="radio" name="rythme" value="urgent"> ⚡ Rapide (moins d'1 mois)</label>
+        <label><input type="radio" name="rythme" value="normal"> 🐢 Normal (2-3 mois)</label>
+        <label><input type="radio" name="rythme" value="tranquille"> 🌱 Tranquille (4-6 mois)</label>
+        <label><input type="radio" name="rythme" value="je_sais_pas"> 🤷 Je ne sais pas</label>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BLOC 5 : CE DONT VOUS AVEZ BESOIN (POUR DE VRAI) -->
+    <!-- ============================================================ -->
+    <div class="bloc">
+      <div class="bloc-titre"><i class="fas fa-list-check"></i> 5. Les fonctionnalités qui vous feraient plaisir</div>
+      <div class="bloc-sous-titre">Cochez ce qui vous semble utile, même si vous n'êtes pas sûr.</div>
+
+      <div class="choix-grille">
+        <label><input type="checkbox" name="fonc[]" value="contact"> 📧 Formulaire de contact</label>
+        <label><input type="checkbox" name="fonc[]" value="paiement"> 💳 Paiement en ligne</label>
+        <label><input type="checkbox" name="fonc[]" value="espace_membre"> 🔐 Espace membre / Compte</label>
+        <label><input type="checkbox" name="fonc[]" value="blog"> ✍️ Blog / Actualités</label>
+        <label><input type="checkbox" name="fonc[]" value="newsletter"> 📨 Newsletter / Emailing</label>
+        <label><input type="checkbox" name="fonc[]" value="rdv"> 📅 Prise de rendez-vous</label>
+        <label><input type="checkbox" name="fonc[]" value="chat"> 💬 Chat en direct</label>
+        <label><input type="checkbox" name="fonc[]" value="galerie"> 🖼️ Galerie / Portfolio</label>
+        <label><input type="checkbox" name="fonc[]" value="forum"> 🗣️ Forum / Communauté</label>
+        <label><input type="checkbox" name="fonc[]" value="api"> 🔗 Lien avec d'autres outils (API)</label>
+        <label><input type="checkbox" name="fonc[]" value="autre"> ❓ Autre (précisez ci-dessous)</label>
+      </div>
+
+      <label>Autres fonctionnalités ou précisions :</label>
+      <textarea name="fonc_autres" placeholder="Ex : J'aimerais que les clients puissent suivre leur commande en ligne."></textarea>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BLOC 6 : UN PEU DE TECH (SANS PRESSION) -->
+    <!-- ============================================================ -->
+    <div class="bloc">
+      <div class="bloc-titre"><i class="fas fa-code"></i> 6. La technique, on gère</div>
+      <div class="bloc-sous-titre">Vous n'êtes pas obligé de répondre, on vous conseillera.</div>
+
+      <label>Avez-vous déjà un nom de domaine ou un hébergement ?</label>
+      <select name="hebergement">
+        <option value="non">Non, je n'ai rien</option>
+        <option>Oui, j'ai un nom de domaine</option>
+        <option>Oui, j'ai un hébergement</option>
+        <option>J'ai les deux</option>
+        <option>Je ne sais pas</option>
+      </select>
+
+      <label>Préférences techniques <span class="aide">(si vous avez une idée)</span></label>
+      <div class="choix-grille">
+        <label><input type="checkbox" name="tech[]" value="wordpress"> WordPress</label>
+        <label><input type="checkbox" name="tech[]" value="shopify"> Shopify</label>
+        <label><input type="checkbox" name="tech[]" value="react"> React / Vue</label>
+        <label><input type="checkbox" name="tech[]" value="laravel"> Laravel / PHP</label>
+        <label><input type="checkbox" name="tech[]" value="python"> Python / Django</label>
+        <label><input type="checkbox" name="tech[]" value="pas_idee"> 🤷 Je ne sais pas</label>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BLOC 7 : DOCUMENTS & AUTRES -->
+    <!-- ============================================================ -->
+    <div class="bloc">
+      <div class="bloc-titre"><i class="fas fa-paperclip"></i> 7. Vos documents (si vous en avez)</div>
+      <div class="bloc-sous-titre">Logo, photos, brief... On prend tout.</div>
+
+      <label>Envoyez vos fichiers <span class="aide">(PDF, Word, PNG, JPG, ZIP)</span></label>
+      <input type="file" name="fichiers" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip">
+
+      <label>Un dernier mot ? <span class="aide">(questions, hésitations, etc.)</span></label>
+      <textarea name="dernier_mot" placeholder="Ex : Je ne suis pas sûr de mon budget, j'aimerais qu'on m'explique les options."></textarea>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- BOUTON D'ENVOI -->
+    <!-- ============================================================ -->
+    <button type="submit" class="btn btn-principal">
+      <i class="fas fa-paper-plane"></i> Envoyer mon projet (même flou)
+    </button>
+
+    <p style="text-align:center; color:#94a3b8; font-size:0.8rem; margin-top:16px;">
+      <i class="fas fa-lock"></i> Vos données sont sécurisées et ne seront pas partagées.
+    </p>
   </form>
 
-  <!-- Message de confirmation -->
-  <div class="confirmation" id="confirmationMessage">
+  <!-- CONFIRMATION -->
+  <div class="confirmation" id="confirmation">
     <i class="fas fa-check-circle"></i>
-    <h2>✅ Votre questionnaire a bien été envoyé !</h2>
-    <p>Nous vous recontacterons dans les 48 heures pour échanger sur votre projet.</p>
-    <p style="margin-top:15px; font-size:0.9rem;">Un email de confirmation vient de vous être envoyé.</p>
+    <h2>🎉 Merci ! On a reçu votre projet.</h2>
+    <p style="color:#475569;">On va étudier tout ça et on vous recontacte sous 48h.</p>
+    <p style="color:#94a3b8; font-size:0.9rem;">Même si vous n'êtes pas sûr de tout, on va clarifier ensemble.</p>
   </div>
 </div>
 
 <script>
-  (function() {
-    'use strict';
+  // === EXEMPLES ALÉATOIRES ===
+  const exemples = [
+    "Je veux un site pour montrer mes peintures et les vendre en ligne. J'aimerais aussi un blog pour raconter mes créations.",
+    "Je suis photographe, je veux un portfolio épuré avec une galerie et un formulaire de contact. Peut-être un espace client pour télécharger des photos.",
+    "Je lance un food-truck, j'ai besoin d'une page avec le menu, les horaires, et un système de réservation en ligne.",
+    "Je suis coach sportif, je veux un site pour présenter mes services, avec un calendrier de rendez-vous et des vidéos d'entraînement.",
+    "Je crée une association pour la protection des animaux. Il me faut une page d'information, un espace pour les dons et des actualités.",
+    "Je veux un site vitrine pour mon cabinet de conseil, avec une présentation de l'équipe, des études de cas et un blog.",
+    "J'ai un magasin de vêtements, je veux vendre en ligne avec un panier, un paiement sécurisé et un suivi de commande.",
+    "Je fais des vidéos YouTube, je veux un site pour héberger mes vidéos, un blog et une newsletter.",
+    "Je suis développeur, je veux un portfolio avec mes projets, un CV interactif et un formulaire de contact.",
+    "Je ne sais pas trop, je veux juste un site pour être présent sur le web, mais je veux qu'il soit beau et moderne."
+  ];
 
-    const steps = document.querySelectorAll('.step');
-    const dots = document.querySelectorAll('.dot');
-    const progressFill = document.getElementById('progressFill');
-    const stepLabel = document.getElementById('stepLabel');
-    const percentLabel = document.getElementById('percentLabel');
+  function changerExemple() {
+    const alea = exemples[Math.floor(Math.random() * exemples.length)];
+    document.getElementById('exempleAleatoire').textContent = alea;
+  }
 
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const submitBtn = document.getElementById('submitBtn');
-    const form = document.getElementById('questionnaireForm');
-    const confirmation = document.getElementById('confirmationMessage');
+  // Premier exemple au chargement
+  document.addEventListener('DOMContentLoaded', changerExemple);
 
-    let currentStep = 0;
-    const totalSteps = steps.length;
+  // === SOUMISSION ===
+  const form = document.getElementById('formulaire');
+  const confirmation = document.getElementById('confirmation');
 
-    // ---- Mise à jour de l'interface ----
-    function updateUI() {
-      // Afficher/cacher les étapes
-      steps.forEach((step, idx) => {
-        step.classList.toggle('active', idx === currentStep);
-      });
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
 
-      // Dots
-      dots.forEach((dot, idx) => {
-        dot.classList.remove('active', 'done');
-        if (idx === currentStep) dot.classList.add('active');
-        else if (idx < currentStep) dot.classList.add('done');
-      });
+    const formData = new FormData(this);
 
-      // Progression
-      const percent = Math.round(((currentStep + 1) / totalSteps) * 100);
-      progressFill.style.width = percent + '%';
-      stepLabel.textContent = `Étape ${currentStep + 1} / ${totalSteps}`;
-      percentLabel.textContent = percent + '%';
-
-      // Boutons
-      prevBtn.style.display = currentStep === 0 ? 'none' : 'inline-flex';
-      nextBtn.style.display = currentStep === totalSteps - 1 ? 'none' : 'inline-flex';
-      submitBtn.style.display = currentStep === totalSteps - 1 ? 'inline-flex' : 'none';
-
-      // Scroll en haut du formulaire
-      document.querySelector('.container').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    // ---- Validation du champ requis dans l'étape ----
-    function validateStep(stepIndex) {
-      const step = steps[stepIndex];
-      const requiredFields = step.querySelectorAll('[required]');
-      let valid = true;
-
-      requiredFields.forEach(field => {
-        const errorMsg = field.parentElement.querySelector('.error-message');
-        if (errorMsg) errorMsg.remove();
-
-        if (!field.value.trim()) {
-          valid = false;
-          field.classList.add('input-error');
-          const msg = document.createElement('div');
-          msg.className = 'error-message show';
-          msg.textContent = 'Ce champ est obligatoire.';
-          field.parentElement.appendChild(msg);
-        } else {
-          field.classList.remove('input-error');
-        }
-      });
-
-      return valid;
-    }
-
-    // ---- Nettoyer les erreurs ----
-    function clearErrors() {
-      document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
-      document.querySelectorAll('.error-message').forEach(el => el.remove());
-    }
-
-    // ---- Changer d'étape ----
-    function goToStep(index) {
-      clearErrors();
-      if (index < 0 || index >= totalSteps) return;
-
-      // Vérifier l'étape courante avant de changer
-      if (index > currentStep) {
-        if (!validateStep(currentStep)) {
-          return;
-        }
+    fetch(this.action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    })
+    .then(response => {
+      if (response.ok) {
+        form.style.display = 'none';
+        confirmation.classList.add('montrer');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        alert('Une erreur est survenue. Veuillez réessayer.');
       }
-
-      currentStep = index;
-      updateUI();
-    }
-
-    // ---- Événements ----
-    prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
-
-    nextBtn.addEventListener('click', () => goToStep(currentStep + 1));
-
-    // ---- Soumission ----
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      // Valider la dernière étape
-      if (!validateStep(currentStep)) {
-        return;
-      }
-
-      // Simuler l'envoi (remplacer par votre vrai endpoint)
-      const formData = new FormData(this);
-
-      // Envoi réel vers Formspree
-      fetch(this.action, {
-        method: 'POST',
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
-      })
-      .then(response => {
-        if (response.ok) {
-          // Cacher le formulaire, afficher la confirmation
-          document.querySelector('form').style.display = 'none';
-          document.querySelector('.progress-wrapper').style.display = 'none';
-          document.querySelector('.btn-group').style.display = 'none';
-          document.querySelector('.step-indicator').style.display = 'none';
-          confirmation.classList.add('show');
-        } else {
-          alert('Une erreur est survenue. Veuillez réessayer.');
-        }
-      })
-      .catch(() => {
-        alert('Erreur réseau. Vérifiez votre connexion.');
-      });
+    })
+    .catch(() => {
+      alert('Erreur réseau. Vérifiez votre connexion.');
     });
-
-    // ---- Raccourci clavier (Entrée) ----
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
-        e.preventDefault();
-        if (currentStep === totalSteps - 1) {
-          submitBtn.click();
-        } else {
-          nextBtn.click();
-        }
-      }
-    });
-
-    // ---- Initialisation ----
-    updateUI();
-  })();
+  });
 </script>
 
 </body>
